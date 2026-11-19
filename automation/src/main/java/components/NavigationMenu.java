@@ -1,23 +1,29 @@
 package components;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import base.BasePage;
 
 public class NavigationMenu extends BasePage {
 
     private By institutionMenu =
-            By.xpath("//a[@class='mat-mdc-menu-trigger tab-link ng-star-inserted']");
+            By.xpath("//a[contains(@class,'tab-link') and contains(.,'Institution')]");
 
     private By clientsMenu =
-            By.xpath("//span[contains(text(), 'Clients')]");
-
+            By.xpath("//span[normalize-space()='Clients']");
 
     public void clickInstitution() {
-        click(institutionMenu);
+
+        wait.until(
+            ExpectedConditions.elementToBeClickable(institutionMenu)
+        ).click();
     }
 
     public void clickClients() {
-        click(clientsMenu);
+
+        wait.until(
+            ExpectedConditions.elementToBeClickable(clientsMenu)
+        ).click();
     }
 }

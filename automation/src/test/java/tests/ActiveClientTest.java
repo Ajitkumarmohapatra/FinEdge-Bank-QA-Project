@@ -129,9 +129,6 @@ public class ActiveClientTest extends BaseTest {
 
         boolean active = activeClientPage.isClientActive(clientName);
 
-        Assert.assertTrue(
-            active,
-            "Client '" + clientName + "' was not activated successfully."
-        );
+        Assert.assertTrue(active,"Client '" + clientName + "' was not activated successfully.");
     }
 }

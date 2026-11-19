@@ -12,12 +12,18 @@
 		</classes>
 
 	</test>
-	
+
 	<test name="Create Client">
-    <classes>
-        <class name="tests.CreateClientTest"/>
-    </classes>
-</test>
-	
+		<classes>
+			<class name="tests.CreateClientTest" />
+		</classes>
+	</test>
+
+	<test name="Active client">
+		<classes>
+			<class name="tests.ActiveClientTest" />
+		</classes>
+	</test>
+
 
 </suite>

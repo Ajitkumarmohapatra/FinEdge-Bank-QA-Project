@@ -1,4 +1,6 @@
+
 package listeners;
+
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 
@@ -9,44 +11,98 @@ import org.testng.ITestResult;
 import utils.ExtentReportManager;
 import utils.ScreenshotUtil;
 
-public class TestListener implements ITestListener,IExecutionListener{
-	
-	private ExtentReports extent;
-	private ExtentTest test;
-	
-	
-	public void onTestStart(ITestResult result) {
+public class TestListener implements ITestListener, IExecutionListener {
 
-	    extent = ExtentReportManager.getReportInstance();
+    private ExtentReports extent;
 
-	    test = extent.createTest(result.getMethod().getMethodName());
-	}
-	
-	
-	public void onTestSuccess(ITestResult result) {
+    private static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
 
-	    test.pass("Test passed successfully.");
-	}
-	
+    // Initialize report before execution
+    @Override
+    public void onExecutionStart() {
 
-	@Override
-	public void onTestFailure(ITestResult result) {
+        extent = ExtentReportManager.getReportInstance();
 
-	    test.fail(result.getThrowable());
+        System.out.println("Mifos Automation Execution Started");
+    }
 
-	    String screenshotPath =ScreenshotUtil.captureScreenshot(result.getMethod().getMethodName());
-	            
+    // Create test entry
+    @Override
+    public void onTestStart(ITestResult result) {
 
-	    try {
-	        test.addScreenCaptureFromPath(screenshotPath);
-	    } catch (Exception e) {
-	        e.printStackTrace();
-	    }
-	}
-	
-	public void onExecutionFinish() {
-		 if (extent != null) {
-	    extent.flush();
-	}
-	}
+        ExtentTest extentTest = extent.createTest(
+                result.getMethod().getMethodName()
+        );
+
+        test.set(extentTest);
+    }
+
+    // Test passed
+    @Override
+    public void onTestSuccess(ITestResult result) {
+
+        test.get().pass("Test passed successfully.");
+
+        test.remove();
+    }
+
+    // Test failed
+    @Override
+    public void onTestFailure(ITestResult result) {
+
+        ExtentTest extentTest = test.get();
+
+        extentTest.fail(result.getThrowable());
+
+        String screenshotPath =
+                ScreenshotUtil.captureScreenshot(
+                        result.getMethod().getMethodName()
+                );
+
+        if (screenshotPath != null) {
+
+            try {
+
+                extentTest.addScreenCaptureFromPath(screenshotPath);
+
+            } catch (Exception e) {
+
+                extentTest.warning(
+                        "Screenshot attachment failed: " + e.getMessage()
+                );
+            }
+
+        } else {
+
+            extentTest.warning("Screenshot could not be captured.");
+        }
+
+        test.remove();
+    }
+
+    // Test skipped
+    @Override
+    public void onTestSkipped(ITestResult result) {
+
+        ExtentTest extentTest = test.get();
+
+        if (extentTest != null) {
+
+            extentTest.skip(result.getThrowable());
+
+            test.remove();
+        }
+    }
+
+    // Flush report after execution
+    @Override
+    public void onExecutionFinish() {
+
+        if (extent != null) {
+
+            extent.flush();
+
+            System.out.println("Extent Report Generated Successfully");
+        }
+    }
 }
