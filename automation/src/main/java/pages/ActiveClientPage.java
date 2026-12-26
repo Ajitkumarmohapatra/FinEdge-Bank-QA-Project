@@ -86,19 +86,26 @@ public class ActiveClientPage extends BasePage {
 //	
 	public void clickConfirm() {
 
-		// Wait until calendar disappears
-		waitForElementToDisappear(By.cssSelector("mat-calendar"));
+	    // Wait until calendar disappears
+	    waitForElementToDisappear(By.cssSelector("mat-calendar"));
 
-		// Wait until Confirm button is clickable
-		wait.until(ExpectedConditions.elementToBeClickable(confirmButton));
+	    // Wait until Confirm button is clickable
+	    wait.until(ExpectedConditions.elementToBeClickable(confirmButton));
 
-		// Click Confirm
-		click(confirmButton);
+	    // Click Confirm
+	    click(confirmButton);
+	}
+
+	// ADD THIS NEW METHOD HERE
+	public boolean waitForActivationDialogToClose() {
+
+	    return waitForElementToDisappear(confirmButton);
 	}
 
 	public void closeWarning() {
-		click(warningCloseButton);
+	    click(warningCloseButton);
 	}
+
 
 //	
 

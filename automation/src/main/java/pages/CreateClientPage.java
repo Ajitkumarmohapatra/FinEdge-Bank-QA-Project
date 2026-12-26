@@ -99,22 +99,22 @@ public class CreateClientPage extends BasePage {
 	private By officeValidationMessage = By.xpath("//mat-error[contains(normalize-space(.),'Office is required')]");	
 	
 	public String getOfficeValidationMessage() {
-		 waitForTextPresent(officeValidationMessage,"Office is required");
 
-			    return getText(officeValidationMessage).trim();
+	    WebElement error = wait.until(
+	        ExpectedConditions.visibilityOfElementLocated(officeValidationMessage));
+
+	    return error.getText().trim();
 	}
 	
 	private By firstNameValidationMessage =
 	        By.xpath("//mat-error[contains(normalize-space(.),'Client first name is required')]");
-	
 	public String getFirstNameValidationMessage() {
 
-		 waitForTextPresent(firstNameValidationMessage,"Client first name is required");
-		 
-		 WebElement error = DriverManager.getDriver().findElement(firstNameValidationMessage);
-		            
+	    WebElement error = wait.until(
+	        ExpectedConditions.visibilityOfElementLocated(firstNameValidationMessage)
+	    );
 
-			    return getText(firstNameValidationMessage).trim();
+	    return error.getText().trim();
 	}
 	
 	private By lastNameValidationMessage =

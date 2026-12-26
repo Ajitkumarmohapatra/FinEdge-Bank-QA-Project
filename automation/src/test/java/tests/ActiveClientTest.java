@@ -124,6 +124,8 @@ public class ActiveClientTest extends BaseTest {
 
         // Step 12: Confirm activation
         activeClientPage.clickConfirm();
+        // Wait for activation dialog to close
+        activeClientPage.waitForActivationDialogToClose();
         
         activeClientPage.navigateToClients();
 
